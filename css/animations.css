@@ -1,0 +1,229 @@
+
+/* ==============================
+   Brand Intro
+============================== */
+
+.city-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-blue),
+        var(--color-green-dark)
+    );
+
+    color: white;
+    text-align: center;
+    pointer-events: none;
+
+    animation: introExit 1s 3s both;
+}
+
+.city-intro[hidden] {
+    display: none;
+}
+
+.intro-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Heritage Emblem */
+
+.intro-emblem {
+    position: relative;
+
+    width: 85px;
+    height: 105px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #efc75c;
+    border-radius: 50px 50px 0 0;
+
+    color: #efc75c;
+    margin-bottom: 25px;
+
+    animation: emblemEntrance 0.7s both;
+}
+
+.intro-emblem::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(239, 199, 92, 0.5);
+    border-radius: inherit;
+}
+
+.intro-emblem svg {
+    width: 42px;
+    height: 42px;
+}
+
+
+/* Intro Text */
+
+.intro-brand h2 {
+    font-size: clamp(25px, 4vw, 42px);
+    letter-spacing: 4px;
+
+    animation: textEntrance 0.6s 0.2s both;
+}
+
+.intro-year {
+    color: #efc75c;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 9px;
+
+    animation: textEntrance 0.6s 0.4s both;
+}
+
+.intro-brand p {
+    font-size: 18px;
+    margin-top: 10px;
+
+    animation: textEntrance 0.6s 0.5s both;
+}
+
+.intro-line {
+    width: 140px;
+    height: 2px;
+
+    margin-top: 22px;
+
+    background-color: #efc75c;
+
+    animation: lineEntrance 0.9s 0.4s both;
+}
+
+
+/* Intro Animations */
+
+@keyframes emblemEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes textEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineEntrance {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes introExit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-100%);
+        visibility: hidden;
+    }
+}
+
+
+/* ==============================
+   Page Entrance
+============================== */
+
+.motion-page-enter {
+    animation: pageEntrance 0.5s ease both;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==============================
+   Scroll Reveal & Staggered Cards
+============================== */
+
+.motion-reveal:not(.motion-visible) {
+    opacity: 0;
+}
+
+.motion-reveal.motion-visible {
+    animation: revealEntrance
+               0.65s
+               ease-out
+               var(--motion-delay, 0ms)
+               backwards;
+}
+
+.motion-reveal:focus-within {
+    opacity: 1;
+    animation: none;
+}
+
+@keyframes revealEntrance {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* ==============================
+   Reduced Motion
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .city-intro {
+        display: none !important;
+    }
+
+    .motion-page-enter,
+    .motion-reveal {
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+    }
+}

@@ -1,0 +1,131 @@
+
+/* =========================
+   Shared Card Effects
+========================= */
+
+.stat-card,
+.module-card,
+.service-card,
+.network-stat {
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform var(--transition-speed),
+        box-shadow var(--transition-speed),
+        border-color var(--transition-speed),
+        background-color var(--transition-speed);
+}
+
+
+/* Card Hover */
+
+.stat-card:hover,
+.module-card:hover,
+.service-card:hover,
+.network-stat:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-hover);
+
+    border-color: var(--color-gold);
+    background-color: #fffdf5;
+}
+
+
+/* Shared Icon Colors */
+
+.stat-icon,
+.module-icon,
+.service-icon,
+.activity-icon {
+    background-color: rgba(95, 127, 115, 0.14);
+    color: var(--color-green);
+
+    transition:
+        background-color var(--transition-speed),
+        color var(--transition-speed),
+        transform var(--transition-speed);
+}
+
+
+/* Icon Hover */
+
+.stat-card:hover .stat-icon,
+.module-card:hover .module-icon,
+.service-card:hover .service-icon {
+    background-color: var(--color-gold);
+    color: var(--color-text);
+
+    transform: scale(1.1) rotate(-5deg);
+}
+
+
+/* Progress Bars */
+
+.agent-progress-fill {
+    background-color: var(--color-green);
+
+    transition:
+        width 0.4s ease,
+        background-color var(--transition-speed);
+}
+
+.module-card:hover .agent-progress-fill {
+    background-color: var(--color-gold);
+}
+
+
+/* Panel Shadows */
+
+.dashboard-panel,
+.network-panel,
+.agent-details,
+.communication-panel {
+    box-shadow: var(--shadow-card);
+}
+
+
+/* Service Button Hover */
+
+.service-button:not(:disabled):hover {
+    background-color: var(--color-green);
+    color: #ffffff;
+    border-color: var(--color-green);
+}
+
+
+/* Table Row Hover */
+
+.events-table tbody tr {
+    transition: background-color var(--transition-speed);
+}
+
+.events-table tbody tr:hover {
+    background-color: rgba(216, 166, 34, 0.16);
+}
+
+
+/* Network Control Hover */
+
+.network-controls button:not(:disabled):hover {
+    background-color: var(--color-gold);
+    color: var(--color-text);
+    border-color: var(--color-gold);
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card:hover,
+    .module-card:hover,
+    .service-card:hover,
+    .network-stat:hover,
+    .stat-card:hover .stat-icon,
+    .module-card:hover .module-icon,
+    .service-card:hover .service-icon,
+    .nav-link:hover,
+    .nav-link:hover svg {
+        transform: none;
+    }
+}

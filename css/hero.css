@@ -1,0 +1,368 @@
+
+/* =========================
+   Hebron Hero Slider
+========================= */
+
+.city-hero {
+    position: relative;
+
+    width: 100%;
+    height: 310px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: var(--color-green);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+
+    margin-bottom: 32px;
+}
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+}
+
+
+/* Individual Slides */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Green Overlay */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(31, 65, 53, 0.94) 0%,
+        rgba(31, 65, 53, 0.68) 42%,
+        rgba(31, 65, 53, 0.12) 100%
+    );
+}
+
+
+/* Hero Text */
+
+.hero-content {
+    position: absolute;
+
+    top: 50%;
+    left: 36px;
+    right: 36px;
+
+    transform: translateY(-50%);
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    color: #f0cd70;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    border-left: 3px solid var(--color-gold);
+
+    padding-left: 12px;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 {
+    color: #ffffff;
+
+    font-size: clamp(26px, 4vw, 46px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero-content p {
+    color: #f1f5ef;
+
+    font-size: 16px;
+    max-width: 450px;
+}
+
+
+/* =========================
+   Heritage Decoration
+========================= */
+
+.hero-decoration {
+    position: absolute;
+
+    right: 30px;
+    bottom: -75px;
+
+    width: 230px;
+    height: 300px;
+
+    border: 2px solid rgba(240, 205, 112, 0.4);
+
+    border-radius: 120px 120px 0 0;
+
+    pointer-events: none;
+}
+
+.hero-decoration::before {
+    content: "";
+
+    position: absolute;
+    inset: 14px;
+
+    border: 1px solid rgba(240, 205, 112, 0.3);
+
+    border-radius: inherit;
+}
+
+
+/* =========================
+   Slider Controls
+========================= */
+
+.hero-controls {
+    position: absolute;
+
+    bottom: 20px;
+    left: 36px;
+    right: 24px;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-dot {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: rgba(255, 255, 255, 0.55);
+
+    transition:
+        width var(--transition-speed),
+        background-color var(--transition-speed);
+}
+
+.hero-dot.active {
+    width: 30px;
+    background-color: var(--color-gold);
+}
+
+.hero-dot:hover {
+    background-color: var(--color-gold);
+}
+
+
+/* Arrow and Playback Buttons */
+
+.hero-arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.hero-arrows button {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    color: #ffffff;
+    background-color: rgba(31, 46, 53, 0.55);
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+
+    transition:
+        background-color var(--transition-speed),
+        color var(--transition-speed),
+        transform var(--transition-speed);
+}
+
+.hero-arrows button:hover {
+    color: var(--color-text);
+    background-color: var(--color-gold);
+
+    transform: scale(1.12);
+}
+
+.hero-arrows svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Responsive Hero */
+
+@media (max-width: 768px) {
+
+    .city-hero {
+        height: 280px;
+    }
+
+    .hero-content {
+        left: 22px;
+        right: 22px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-tag {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-controls {
+        left: 22px;
+        right: 16px;
+    }
+
+    .hero-decoration {
+        opacity: 0.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-arrows button:hover {
+        transform: none;
+    }
+}
+
+
+/* ==============================
+   Cinematic Hero Animation
+============================== */
+
+.hero-slide {
+    overflow: hidden;
+}
+
+
+/* Animated background image */
+
+.hero-slide::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: inherit;
+    background-position: inherit;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    transform: scale(1.08);
+}
+
+.hero-slide.active::before {
+    animation: heroImageZoom 7s linear both;
+}
+
+
+/* Content layers */
+
+.hero-overlay {
+    z-index: 1;
+}
+
+.hero-decoration {
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+
+/* Animated text */
+
+.hero-slide.active .hero-content {
+    animation: heroContentEntrance
+               0.9s
+               0.1s
+               ease-out
+               both;
+}
+
+
+/* Keyframes */
+
+@keyframes heroImageZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heroContentEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(calc(-50% + 22px));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-slide.active::before,
+    .hero-slide.active .hero-content {
+        animation: none !important;
+    }
+
+    .hero-slide::before {
+        transform: none;
+    }
+}

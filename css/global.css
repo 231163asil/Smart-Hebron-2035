@@ -1,0 +1,132 @@
+
+/* =========================
+   Smart Hebron Design System
+========================= */
+
+:root {
+    /* Brand Colors */
+
+    --color-blue: #2f6078;
+    --color-green: #4f7868;
+    --color-green-light: #e2eee7;
+    --color-green-dark: #365b4e;
+    --color-gold: #d8a622;
+
+    /* Background Colors */
+
+    --color-background: #dbe9ef;
+    --color-surface: #f7fbfc;
+    --color-sidebar: var(--color-blue);
+
+    /* Primary Color */
+
+    --color-primary: var(--color-blue);
+
+    /* Text Colors */
+
+    --color-text: #1f2e35;
+    --color-text-secondary: #526b76;
+
+    /* Borders */
+
+    --color-border: #c9d8df;
+
+    /* System Status Colors */
+
+    --color-success: #31734d;
+    --color-warning: #946700;
+    --color-danger: #c03939;
+    --color-offline: #64748b;
+
+    /* Shadows */
+
+    --shadow-card: 0 4px 12px rgba(47, 96, 120, 0.08);
+
+    --shadow-hover: 0 10px 24px rgba(47, 96, 120, 0.18);
+
+    /* Layout */
+
+    --font-family: "Segoe UI", Arial, sans-serif;
+
+    --sidebar-width: 250px;
+    --header-height: 75px;
+    --border-radius: 14px;
+
+    --transition-speed: 0.25s;
+}
+
+
+/* =========================
+   Reset
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   Base Styles
+========================= */
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* Text Selection */
+
+::selection {
+    background-color: var(--color-gold);
+    color: var(--color-text);
+}
+
+
+/* Keyboard Focus */
+
+:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
