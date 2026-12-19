@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Agent Ecosystem | Smart Hebron</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/ecosystem.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-area">
+
+            <header class="header" id="header"></header>
+
+            <main class="page-content">
+
+                <section class="ecosystem-workspace">
+
+                    <div class="ecosystem-toolbar">
+
+                        <div>
+                            <h2>Global Ecosystem</h2>
+                        </div>
+
+                        <span class="ecosystem-mode">
+                            Simulation Mode
+                        </span>
+
+                    </div>
+                    <div class="ecosystem-controls">
+
+    <button id="global-view-btn"
+            class="ecosystem-btn active">
+
+        <i data-lucide="globe"></i>
+        Global View
+
+    </button>
+
+    <button id="fit-view-btn"
+            class="ecosystem-btn">
+
+        <i data-lucide="maximize"></i>
+        Fit View
+
+    </button>
+
+    <button id="zoom-in-btn"
+            class="ecosystem-btn">
+
+        <i data-lucide="zoom-in"></i>
+
+    </button>
+
+    <button id="zoom-out-btn"
+            class="ecosystem-btn">
+
+        <i data-lucide="zoom-out"></i>
+
+    </button>
+
+</div>
+
+<div class="ecosystem-body">
+
+    <!-- Network Graph -->
+
+    <div id="ecosystem-graph"></div>
+
+
+    <!-- Agent Inspector -->
+
+    <aside id="agent-inspector"
+           class="agent-inspector"
+           hidden>
+
+        <div class="inspector-header">
+
+            <h3>Agent Inspector</h3>
+
+            <button id="close-inspector"
+                    aria-label="Close inspector">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div id="inspector-content"></div>
+
+    </aside>
+
+</div>
+                    <div class="ecosystem-footer">
+
+                        <span>Drag to explore</span>
+
+                        <span>Scroll to zoom</span>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://unpkg.com/force-graph"></script>
+
+    <script type="module" src="../js/main.js"></script>
+
+    <script type="module"
+            src="../js/ecosystem/main.js"></script>
+
+</body>
+
+</html>
